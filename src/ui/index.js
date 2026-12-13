@@ -120,12 +120,12 @@ export default function ui(g){
     if(!g.playing)return
     if(code==='F2'||code==='Space')e.preventDefault()
     keys.add(code)
-    if(code==='Escape')pause()
+    if(code==='Escape'){e.preventDefault();pause()}
     else if(code==='KeyM')map()
     else if(code==='F2'){g.photo=!g.photo;$('toast').hidden=true}
     else if(code==='KeyT')g.hour=(g.hour+(e.shiftKey?25:1))%26
     else if(code==='KeyY'){g.weather=(g.weather+1)%4;toast(['Clear','Mist','Rain','Storm'][g.weather])}
-    else if(!g.photo){g.action(code);if(code==='KeyF')save()}
+    else if(!g.photo&&!(g.mission===5&&g.iris<1)){g.action(code);if(code==='KeyF')save()}
   }
   onkeyup=e=>keys.delete(e.code)
   onblur=()=>{keys.clear();drag=false}
@@ -149,7 +149,9 @@ export default function ui(g){
       v.project(g.camera)
       $('target').style.left=`${50+Math.min(39,Math.max(-39,v.x*50))}%`
       $('target').style.top=`${50-Math.min(30,Math.max(-30,v.y*50))+9}%`
-      $('target').textContent=dist<10?'F / Use':`${t.label}  ·  ${Math.round(dist)} m`
+      const below=t.h<0&&p.h>=0&&dist<25
+      const behind=g.camera.worldToLocal(g.world.fromCyl(t.theta,t.z,2998-t.h)).z>0
+      $('target').textContent=below?'F / Enter Warrens':g.objective?.startsWith('[F]')?'F / Use':`${behind?'Turn around / ':''}${t.label}  ·  ${Math.round(dist)} m`
     }
     if(g.elapsed<next)return
     next=g.elapsed+.15

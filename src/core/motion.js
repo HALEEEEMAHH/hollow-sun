@@ -44,7 +44,7 @@ export default function controls(g){
       g.arrive({z:p.z,theta:p.theta});toast('Landed')
     }else if(p.mode!=='Foot')p.mode='Foot'
     else if(Math.abs(p.z)<45&&Math.abs(Math.sin((p.theta-.024)*3))<.08){
-      p.mode='Lift';lift=p.h>1500?-1:1;p.theta=.009;p.z=0
+      p.mode='Lift';lift=p.h>1500?-1:1;p.theta=.009;p.z=0;p.pitch=-.78
     }else if(p.z>12000)p.mode='Sail'
     else if(Math.abs(p.z)<2100&&Math.abs(wrap(p.theta)*3000)>12&&Math.abs(wrap(p.theta)*3000)<24)p.mode='Rail'
     else{p.mode='Glider';p.h+=4;p.pitch=.25}
@@ -59,7 +59,7 @@ export default function controls(g){
     g.bank=0
     if(p.mode==='Lift'){
       p.h=clamp(p.h+lift*145*dt,0,2900)
-      if(p.h===2900||p.h===0)p.mode=p.h?'Drift':'Foot'
+      if(p.h===2900||p.h===0){p.mode=p.h?'Drift':'Foot';p.pitch=.05}
     }else if(p.mode==='Glider'){
       p.yaw+=s*dt*1.18;g.bank=-s*.42
       p.pitch=clamp(p.pitch+f*dt,-1.4,1.4)
@@ -76,6 +76,7 @@ export default function controls(g){
       dx=(Math.sin(p.yaw)*f+Math.cos(p.yaw)*s)*speed
       dz=(-Math.cos(p.yaw)*f+Math.sin(p.yaw)*s)*speed
       if(p.mode==='Rail'){dx=0;dz=-f*speed;if(Math.abs(p.z)>2100)p.mode='Foot'}
+      if(p.mode==='Sail'&&p.z<12000)p.mode='Foot'
       if(p.mode==='Drift'){
         vertical=hover?0:65*(boost-key('ShiftLeft')+Math.sin(p.pitch)*f)
         if(p.h<2600)p.mode='Glider'

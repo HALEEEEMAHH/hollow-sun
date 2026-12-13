@@ -93,6 +93,8 @@ function frame(dt){
     }
   }
   g.daylight=.04+.96*T.MathUtils.smoothstep(Math.cos((g.hour-13)*Math.PI/13),-.22,.45)
+  if(g.playing&&g.resonance===5&&g.iris===1)g.daylight*=.52
+  camera.updateMatrixWorld()
   for(const tick of ticks){
     const start=performance.now()
     try{tick.fn(dt)}catch(err){console.error(tick.name,err);tick.fn=()=>{}}

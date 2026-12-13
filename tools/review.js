@@ -6,6 +6,7 @@ const mode=process.argv[2]||'quick',bench=mode==='bench'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:bench?{width:1920,height:1080}:mode==='tour'?{width:1280,height:720}:{width:1360,height:768}})
 const errors=[]
+page.setDefaultTimeout(4500)
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,600))})
 page.on('pageerror',e=>errors.push(e.message))
 mkdirSync('captures',{recursive:true})
@@ -20,6 +21,24 @@ try{
     await page.waitForTimeout(400)
     await snap('play')
     console.log(await page.evaluate(()=>[game.times,game.renderer.info.render]))
+  }
+  if(mode==='story'){
+    await page.click('#start')
+    for(let i=0;i<5;i++){
+      await page.keyboard.press('m')
+      await page.click('#travel')
+      await page.waitForFunction(()=>game.objective.startsWith('[F]'),null,{timeout:2500})
+      await page.keyboard.press('f')
+      if(await page.evaluate(()=>game.mission)!==i+1)throw Error('Mission '+i)
+    }
+    await page.evaluate(()=>{for(let i=0;i<18;i++)game.frame(1)})
+    if(await page.evaluate(()=>game.iris)!==1)throw Error('Iris did not open')
+    await page.keyboard.press('Escape')
+    await page.click('#exit')
+    await page.reload()
+    await page.click('#start')
+    if(await page.evaluate(()=>game.mission)!==5)throw Error('Save lost')
+    console.log('Story and save passed')
   }
   if(mode==='shoot'){
     for(const name of await page.evaluate(()=>Object.keys(game.shots))){

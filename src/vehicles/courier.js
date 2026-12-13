@@ -47,6 +47,6 @@ export default function courier(g){
     const d=Math.max(38,34/camera.aspect*1.62)
     ship.position.set(.27*d*camera.aspect,-.095*d+Math.sin(t*.76)*.47,-d).applyQuaternion(camera.quaternion).add(camera.position)
     ship.quaternion.copy(camera.quaternion)
-    ship.rotateY(.57);ship.rotateX(.31);ship.rotateZ(-.36+.06*Math.sin(t*.57))
+    ship.rotateY(.42);ship.rotateX(.67);ship.rotateZ(-.31+.06*Math.sin(t*.57))
   }
 }

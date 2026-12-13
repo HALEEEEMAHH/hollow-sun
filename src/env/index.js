@@ -19,6 +19,8 @@ export default function init(g){
   #endif`
   const ambient=new T.AmbientLight(0xabc7e4,1.4), key=new T.DirectionalLight(0xffd6a2,2.5)
   scene.add(ambient,key,key.target)
+  const tide=new T.PointLight(0x6ae8ec,0,22)
+  scene.add(tide)
   function add(geometry,material,parent=scene){
     const m=new T.Mesh(geometry,material);parent.add(m);return m
   }
@@ -117,6 +119,8 @@ export default function init(g){
   return dt=>{
     const {elapsed:e,daylight:l,weather:w,iris}=g
     const p=camera.position,{theta,r}=world.toCyl(p)
+    tide.position.copy(p).addScaledVector(world.up(theta),1)
+    tide.intensity=g.resonance&&g.playing?45+20*Math.sin(e*2):0
     const power=l*(1-iris*.86)*(1-.35*(w===3))*(1-.55*Math.pow(Math.max(0,Math.sin(e*.41)),140)*Math.abs(Math.sin(e*26)))
     ambient.intensity=.22+1.13*l
     key.intensity=.12+2.6*l+iris*2

@@ -47,7 +47,8 @@ export default function controls(g){
       g.arrive({z:p.z,theta:p.theta});toast('Landed')
     }else if(p.mode!=='Foot')p.mode='Foot'
     else if(Math.abs(p.z)<45&&Math.abs(Math.sin((p.theta-.024)*3))<.08){
-      p.mode='Lift';lift=p.h>1500?-1:1;p.theta=.009;p.z=0;p.pitch=-.78
+      const spoke=Math.round((p.theta-.024)*3/Math.PI)
+      p.mode='Lift';lift=p.h>1500?-1:1;p.theta=wrap(spoke*Math.PI/3+.009);p.z=0;p.pitch=-.78
     }else if(p.z>12000)p.mode='Sail'
     else if(Math.abs(p.z)<2100&&Math.abs(wrap(p.theta)*3000)>12&&Math.abs(wrap(p.theta)*3000)<24)p.mode='Rail'
     else{p.mode='Glider';p.h+=4;p.pitch=.25}

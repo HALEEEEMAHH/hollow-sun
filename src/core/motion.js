@@ -24,7 +24,7 @@ export default function controls(g){
   }
   const body=new T.Mesh(new T.SphereGeometry(1),new T.MeshStandardMaterial({color:0x394957,metalness:.7,roughness:.33}))
   body.scale.set(.55,.42,2);craft.add(body)
-  let vertical=0,drift=0,hover=false,lift=1,underground=false
+  let vertical=0,drift=0,hover=false,underground=false
   const key=code=>Number(k.has(code)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
   const near=(a,z,r)=>Math.hypot(wrap(a-p.theta)*3000,z-p.z)<r
   g.arrive=({theta=0,z,h=0})=>{
@@ -43,16 +43,18 @@ export default function controls(g){
     if(p.h<0)g.arrive({z:890})
     else if(near(0,900,25)&&p.h<5)g.arrive({z:935,h:-12})
     else if(p.mode==='Lift'){p.mode=p.h>2700?'Drift':'Glider'}
-    else if(p.mode==='Glider'||p.mode==='Drift'){
+    else if((p.mode==='Foot'||(p.mode==='Drift'&&Math.abs(p.h-2900)<5))&&Math.abs(p.z)<45&&Math.abs(Math.sin((p.theta-.024)*3))<.08){
+      const spoke=Math.round((p.theta-.024)*3/Math.PI)
+      p.mode='Lift';p.theta=wrap(spoke*Math.PI/3+.009);p.z=0;p.pitch=-.78
+      p.speed=p.h>1500?-145:145
+    }else if(p.mode==='Glider'||p.mode==='Drift'){
       g.arrive({z:p.z,theta:p.theta});toast('Landed')
     }else if(p.mode!=='Foot')p.mode='Foot'
-    else if(Math.abs(p.z)<45&&Math.abs(Math.sin((p.theta-.024)*3))<.08){
-      const spoke=Math.round((p.theta-.024)*3/Math.PI)
-      p.mode='Lift';lift=p.h>1500?-1:1;p.theta=wrap(spoke*Math.PI/3+.009);p.z=0;p.pitch=-.78
-    }else if(p.z>12000)p.mode='Sail'
+    else if(p.z>12000)p.mode='Sail'
     else if(Math.abs(p.z)<2100&&Math.abs(wrap(p.theta)*3000)>12&&Math.abs(wrap(p.theta)*3000)<24)p.mode='Rail'
     else{p.mode='Glider';p.h+=4;p.pitch=.25}
-    vertical=drift=p.speed=0;hover=false
+    if(p.mode!=='Lift')p.speed=0
+    vertical=drift=0;hover=false
   }
   g.move=dt=>{
     const f=key('KeyW')-key('KeyS'),s=key('KeyD')-key('KeyA'),boost=key('Space')
@@ -62,7 +64,7 @@ export default function controls(g){
     let dx=0,dz=0
     g.bank=0
     if(p.mode==='Lift'){
-      p.h=clamp(p.h+lift*145*dt,0,2900)
+      p.h=clamp(p.h+(p.speed||145)*dt,0,2900)
       if(p.h===2900||p.h===0){p.mode=p.h?'Drift':'Foot';p.pitch=.05}
     }else if(p.mode==='Glider'){
       p.yaw+=s*dt*1.18;g.bank=-s*.42

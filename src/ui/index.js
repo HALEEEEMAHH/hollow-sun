@@ -81,7 +81,8 @@ export default function ui(g){
     let rotate=false,angle=.3
     const draw=()=>{
       c.fillStyle='#08131a';c.fillRect(0,0,900,400)
-      const project=(a,z)=>rotate?[450+z*.021+56*Math.sin(a+angle),200+z*.003-126*Math.cos(a+angle)]:[450+z*.027,200+a*58]
+    const angularScale=58
+    const project=(a,z)=>rotate?[450+z*.021+56*Math.sin(a+angle),200+z*.003-126*Math.cos(a+angle)]:[450+z*.027,200+a*angularScale]
       c.strokeStyle='#36505f';c.lineWidth=1
       for(let i=-12;i<=12;i++){
         c.beginPath();c.moveTo(...project(i*Math.PI/12,-16000));c.lineTo(...project(i*Math.PI/12,16000));c.stroke()
@@ -108,7 +109,8 @@ export default function ui(g){
     m.onpointermove=e=>{if(rotate&&e.buttons){angle+=e.movementX*.015;draw()}}
     m.onclick=e=>{
       if(rotate)return
-      g.arrive({z:Math.max(-15400,Math.min(15400,(e.offsetX/m.clientWidth-.5)*900/.027)),theta:(e.offsetY/m.clientHeight-.5)*Math.PI*2})
+      const theta=(e.offsetY/m.clientHeight-.5)*m.height/angularScale
+      g.arrive({z:Math.max(-15400,Math.min(15400,(e.offsetX/m.clientWidth-.5)*900/.027)),theta:Math.max(-Math.PI,Math.min(Math.PI,theta))})
       resume()
     }
     draw()

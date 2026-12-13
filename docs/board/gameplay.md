@@ -1,0 +1,1 @@
+Default init(game) returns tick(dt). Call game.use() on F. Reads sites, updates target and objective, advances mission and resonance together. Courier leads player to fixed intercept, no timer. Orbiting drones and 12k GPU seeds. Main handles iris at mission 5. Check iris_opening.

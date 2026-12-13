@@ -58,7 +58,7 @@ export default function ui(g){
   $('start').onclick=()=>{
     $('menu').hidden=true;g.playing=true
     if(stored){
-      g.arrive(stored.player);Object.assign(p,stored.player)
+      g.arrive(stored.player);Object.assign(p,stored.player,{h:p.h})
       for(const key of ['mission','hour','weather','iris'])g[key]=stored[key]
       g.resonance=g.mission
     }

@@ -30,6 +30,9 @@ export default function controls(g){
   g.arrive=({theta=0,z,h=0})=>{
     underground=h<0
     Object.assign(p,{theta,z,h,speed:0,yaw:0,pitch:.06,mode:h>2700?'Drift':h>0?'Glider':'Foot'})
+    if(!underground)for(const b of g.obstacles){
+      if(near(b.theta,b.z,b.radius+1))p.h=Math.max(p.h,b.height)
+    }
     vertical=drift=g.bank=0;hover=false
   }
   g.action=code=>{

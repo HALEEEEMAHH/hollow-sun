@@ -139,7 +139,7 @@ export default function ui(g){
     p.pitch=Math.max(-1.55,Math.min(1.55,p.pitch-e.movementY*.003*g.look))
     if(g.photo){g.camera.rotateY(-e.movementX*.003);g.camera.rotateX(-e.movementY*.003)}
   }
-  onpagehide=()=>{if(g.playing)save()}
+  onpagehide=()=>{if(g.playing||g.paused)save()}
   let next=0
   return ()=>{
     $('hud').hidden=!g.playing||g.photo||g.mission===5&&g.iris<1

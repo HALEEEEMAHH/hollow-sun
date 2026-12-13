@@ -1,0 +1,15 @@
+{
+  "name":"hollow-sun",
+  "type":"module",
+  "scripts":{
+    "build":"node tools/build.js",
+    "shoot":"node tools/review.js shoot",
+    "bench":"node tools/review.js bench",
+    "tour":"node tools/review.js tour"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "playwright": "^1.56.1",
+    "three": "^0.180.0"
+  }
+}

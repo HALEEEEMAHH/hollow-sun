@@ -79,10 +79,10 @@ export default function ui(g){
     open('Vael  /  transit',`<canvas id="map" width="900" height="400"></canvas><div class="row"><button id="unroll">Flat</button><button id="spin">3D cylinder</button><button id="travel">Travel to objective</button></div><p id="tip"></p>`,true)
     const m=$('map'),c=m.getContext('2d')
     let rotate=false,angle=.3
-    const draw=()=>{
-      c.fillStyle='#08131a';c.fillRect(0,0,900,400)
     const angularScale=58
     const project=(a,z)=>rotate?[450+z*.021+56*Math.sin(a+angle),200+z*.003-126*Math.cos(a+angle)]:[450+z*.027,200+a*angularScale]
+    const draw=()=>{
+      c.fillStyle='#08131a';c.fillRect(0,0,900,400)
       c.strokeStyle='#36505f';c.lineWidth=1
       for(let i=-12;i<=12;i++){
         c.beginPath();c.moveTo(...project(i*Math.PI/12,-16000));c.lineTo(...project(i*Math.PI/12,16000));c.stroke()

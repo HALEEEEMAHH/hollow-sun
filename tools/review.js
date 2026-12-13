@@ -24,6 +24,13 @@ try{
   }
   if(mode==='story'){
     await page.click('#start')
+    await page.keyboard.press('m')
+    const r=await page.locator('#map').boundingBox()
+    await page.mouse.click(r.x+r.width/2,r.y+r.height*(.5+58*Math.PI/800))
+    await page.keyboard.press('m')
+    await page.reload()
+    await page.click('#start')
+    if(await page.evaluate(()=>Math.abs(game.player.theta-Math.PI/2)>.025))throw Error('Map travel or autosave')
     for(let i=0;i<5;i++){
       await page.keyboard.press('m')
       await page.click('#travel')

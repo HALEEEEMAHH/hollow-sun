@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow Sun — Vael, 4812</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/ui/style.css">
+<body>
+<div id="view"></div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sigil" viewBox="0 0 50 50"><circle cx="25" cy="25" r="19"/><circle cx="25" cy="25" r="10"/><path d="M0 25H50M25 0V15M25 35V50M6 13L44 37"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M3 6H8M12 6H21M3 12H15M19 12H21M3 18H5M9 18H21"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M8 6H16Q20 5 21 11L22 16Q22 21 16 16H8Q2 21 2 16L3 11Q4 5 8 6ZM5 11H11M8 8V14M15 12H16M17 10H18"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</defs></svg>
+<div id="menu">
+  <header><div class="brand"><svg><use href="#sigil"/></svg>VAEL <i></i> 4812</div>
+  <div class="row"><button id="audio" aria-label="Toggle sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M2 10V14M6 6V18M10 2V22M14 8V16M18 5V19M22 10V14"/></svg></button><button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#full"/></svg></button></div></header>
+  <main>
+    <h1 aria-label="Hollow Sun">
+    <svg viewBox="0 0 545 190" role="img" aria-label="Hollow Sun">
+      <path d="M5 3V77M5 40H67M67 3V77M194 3V73H249M270 3V73H325M440 4L460 74H466L487 15H490L512 74H518L540 4"/>
+      <circle cx="130" cy="40" r="36"/><circle cx="380" cy="40" r="36"/>
+      <path d="M73 114C57 101 10 100 7 122C3 153 76 130 74 163C72 191 23 189 4 172M106 106V153C106 194 175 194 175 153V106M213 186V110H217L283 181H287V106"/>
+      <circle cx="380" cy="40" r="14" fill="#ff9e50" stroke="none"/>
+    </svg></h1>
+    <button class="primary" id="start" disabled><span id="startLabel">Loading</span><svg viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19"/></svg></button>
+    <button id="controls"><svg><use href="#pad"/></svg>Controls</button>
+    <button id="settings"><svg><use href="#gear"/></svg>Settings</button>
+  </main>
+  <footer><div><b></b>TIDE &nbsp; / &nbsp; <span id="state">Dormant</span></div>
+    <div class="row"><span id="place">Ribtown</span><em id="dots"></em><button id="prev" aria-label="Previous vista"><svg><use href="#next"/></svg></button><button id="forward" aria-label="Next vista"><svg><use href="#next"/></svg></button></div>
+  </footer>
+</div>
+<div id="hud" hidden><div id="mission"></div><div id="target"></div><div id="stats"></div><div id="keys"></div><div id="dot">+</div></div>
+<div id="toast" hidden></div>
+<dialog id="panel"><div class="row"><h2></h2><button id="close" aria-label="Close">×</button></div><section></section></dialog>
+<pre id="perf" hidden></pre>
+<script type="module" src="./src/core/main.js"></script>
+</body></html>

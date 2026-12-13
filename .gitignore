@@ -1,0 +1,4 @@
+node_modules/
+captures/
+*.mp4
+.DS_Store

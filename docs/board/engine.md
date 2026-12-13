@@ -1,0 +1,1 @@
+Core owns world conversions and gravity, controls, renderer, viewpoint bookmarks and harness. See README for profiling limitations. Next: split instanced towers into visible sectors and test on discrete GPU hardware.
